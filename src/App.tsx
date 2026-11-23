@@ -172,7 +172,21 @@ export default function App() {
 
     const savedGallery = localStorage.getItem('shotcraft_gallery_items');
     if (savedGallery) {
-      try { setGalleryItems(JSON.parse(savedGallery)); } catch (e) { setGalleryItems(INITIAL_GALLERY); }
+      try {
+        const parsed: GalleryItem[] = JSON.parse(savedGallery);
+        const existingIds = new Set(parsed.map((item) => item.id));
+        const missing = INITIAL_GALLERY.filter((item) => !existingIds.has(item.id));
+        if (missing.length > 0) {
+          const merged = [...missing, ...parsed];
+          setGalleryItems(merged);
+          localStorage.setItem('shotcraft_gallery_items', JSON.stringify(merged));
+        } else {
+          setGalleryItems(parsed);
+        }
+      } catch (e) {
+        setGalleryItems(INITIAL_GALLERY);
+        localStorage.setItem('shotcraft_gallery_items', JSON.stringify(INITIAL_GALLERY));
+      }
     } else {
       setGalleryItems(INITIAL_GALLERY);
       localStorage.setItem('shotcraft_gallery_items', JSON.stringify(INITIAL_GALLERY));
@@ -961,6 +975,12 @@ export default function App() {
             onDeleteItem={handleDeleteGalleryItem}
             onUpdateItem={handleUpdateGalleryItem}
             addToast={addToast}
+            onUsePrompt={(promptText, artTitle) => {
+              setSubject(promptText);
+              setCurrentTab('builder');
+              setActiveStep(0);
+              addToast(`Prompt de "${artTitle || 'Galeria'}" carregado no criador!`, 'info');
+            }}
           />
         ) : (
           <Library

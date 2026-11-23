@@ -11,6 +11,7 @@ interface GalleryProps {
   onDeleteItem: (id: string) => void;
   onUpdateItem: (item: GalleryItem) => void;
   addToast: (message: string, type?: 'success' | 'error' | 'info') => void;
+  onUsePrompt?: (prompt: string, title?: string) => void;
 }
 
 export function Gallery({
@@ -21,7 +22,8 @@ export function Gallery({
   onAddItem,
   onDeleteItem,
   onUpdateItem,
-  addToast
+  addToast,
+  onUsePrompt
 }: GalleryProps) {
   const [activeItem, setActiveItem] = useState<GalleryItem | null>(null);
   const [showAddModal, setShowAddModal] = useState(false);
@@ -475,6 +477,18 @@ export function Gallery({
                   <div className={`p-4 rounded-2xl border text-xs font-mono leading-relaxed max-h-48 overflow-y-auto select-all ${themeClasses.input}`}>
                     {activeItem.prompt}
                   </div>
+                  {onUsePrompt && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onUsePrompt(activeItem.prompt, activeItem.title);
+                        setActiveItem(null);
+                      }}
+                      className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-md active:scale-95 ${themeClasses.accent} text-white mt-2`}
+                    >
+                      <Sparkles size={14} /> Usar este Prompt no Criador
+                    </button>
+                  )}
                 </div>
               </div>
 

@@ -1743,7 +1743,7 @@ export const INITIAL_GALLERY: GalleryItem[] = [
   },
   {
     id: 'art-floral-dinosaur',
-    url: '/images/styles/clay-render.png',
+    url: '/images/styles/guache-ilustrado-storybook.png',
     title: 'T-Rex Botânico (Esculpido em Flores)',
     prompt: 'A majestic Tyrannosaurus Rex entirely sculpted and constructed out of vibrant blooming flowers, fresh colorful botanical petals, leaves, vines, and floral buds tightly assembled together to form the entire anatomy, body contours, and volumetric shape of the dinosaur, botanical floral assemblage sculpture art, organic tactile depth, no reptile skin, high-relief three-dimensional flower textures, delicate morning dew drops, soft directional studio lighting, cinematic atmosphere',
     author: 'admin@shotcraft.com',
@@ -1753,12 +1753,62 @@ export const INITIAL_GALLERY: GalleryItem[] = [
   },
   {
     id: 'art-typography-portrait',
-    url: '/images/styles/lego.png',
+    url: '/images/styles/tipo-comic-bubble.png',
     title: 'Retrato Tipográfico (Feito de Letras)',
     prompt: 'A captivating expressive portrait of a human face constructed entirely out of typography, dynamic alphabet letters, words, numerals, and calligraphic fonts of varying weights and sizes, tightly assembled together to create the anatomical contours, facial features, shading, highlights, and volumetric form, typographic mosaic portrait, calligraphic assemblage art, crisp sharp lettering edges, high contrast shading created purely by typography density, graphic design masterpiece',
     author: 'admin@shotcraft.com',
     generatorIA: 'DALL-E 3',
     postProcessing: 'Illustrator (Vetorização e acabamento tipográfico)',
+    createdAt: Date.now() - 5 * 60 * 60 * 1000
+  },
+  {
+    id: 'art-crystal-wolf',
+    url: '/images/styles/tipo-cristal-gelo.png',
+    title: 'Lobo em Cristais e Quartzo',
+    prompt: 'A majestic howling wolf formed entirely of raw glowing amethyst crystals, prismatic quartz minerals, and translucent gemstones, crystalline anatomy and silhouette, sharp geometric facets, internal caustic reflections, light refracting through crystalline mineral formations, no organic skin, volumetric gemstone sculpture, cinematic lighting, 8k resolution',
+    author: 'admin@shotcraft.com',
+    generatorIA: 'Midjourney v6.1',
+    postProcessing: 'Photoshop (Realce de cáusticas e reflexos)',
+    createdAt: Date.now() - 4 * 60 * 60 * 1000
+  },
+  {
+    id: 'art-smoke-horse',
+    url: '/images/styles/tipo-nuvens-ceu.png',
+    title: 'Pégaso em Fumaça e Névoa',
+    prompt: 'Ethereal winged Pegasus sculpted entirely from swirling dense colorful smoke, dynamic mist trails, and glowing atmospheric vapor creating the recognizable silhouette and wings, ephemeral smoke simulation, wispy fluid particles, volumetric lighting casting through mist, dark moody background, high visual depth',
+    author: 'admin@shotcraft.com',
+    generatorIA: 'Flux.1 Pro',
+    postProcessing: 'Lightroom (Ajuste de névoa e contraste volumétrico)',
+    createdAt: Date.now() - 3 * 60 * 60 * 1000
+  },
+  {
+    id: 'art-clockwork-owl',
+    url: '/images/styles/steampunk.png',
+    title: 'Coruja em Engrenagens Mecânicas',
+    prompt: 'An intricate owl constructed entirely out of interlocking brass clockwork gears, polished copper cogs, mechanical escapements, miniature pistons, coiled springs, and vintage watch mechanisms forming the entire anatomical silhouette and facial features, mechanical assemblage sculpture, tactile metallic realism, oiled metal reflections',
+    author: 'admin@shotcraft.com',
+    generatorIA: 'Midjourney v6',
+    postProcessing: 'Photoshop (Realce de tons metálicos de latão)',
+    createdAt: Date.now() - 2 * 60 * 60 * 1000
+  },
+  {
+    id: 'art-water-splash',
+    url: '/images/styles/tipo-splash-agua.png',
+    title: 'Baleia em Escultura de Água',
+    prompt: 'A majestic breaching whale sculpted entirely from crystal-clear liquid water, fluid dynamic splash trails, droplets in zero gravity suspended in air, high surface tension, caustics light refraction, studio lighting, hyper realistic liquid physics',
+    author: 'admin@shotcraft.com',
+    generatorIA: 'Nano Banana / Imagen 3',
+    postProcessing: 'Nenhum (Saída direta da IA)',
+    createdAt: Date.now() - 1 * 60 * 60 * 1000
+  },
+  {
+    id: 'art-wool-chameleon',
+    url: '/images/styles/fibra-de-la.png',
+    title: 'Camaleão em Fibra de Lã 3D',
+    prompt: 'A colorful chameleon created entirely with tactile 3D high-relief fiber art, crewel embroidery and yarn painting technique. Thick, textured woolen threads and continuous directional stitching define shapes and volumes through vibrant color blocking, dense handcrafted punch needle textile texture',
+    author: 'admin@shotcraft.com',
+    generatorIA: 'DALL-E 3',
+    postProcessing: 'Photoshop (Ajuste de macro textura têxtil)',
     createdAt: Date.now()
   }
 ];
