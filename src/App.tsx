@@ -68,7 +68,7 @@ async function optimizeSubject(subject: string) {
   try {
     const response = await ai.models.generateContent({
       model: "gemini-3-flash-preview",
-      contents: `Transforme este assunto de imagem em algo mais rico, cinematográfico e detalhado (em poucas palavras): "${subject}". Retorne apenas a versão melhorada.`,
+      contents: `Transforme este assunto de imagem em algo mais rico, cinematográfico e detalhado (em poucas palavras): "${subject}". Se o usuário estiver descrevendo um sujeito formado, esculpido ou composto por materiais/elementos específicos (como flores, letras, cristais, fumaça, engrenagens, etc.), enfatize expressamente que a anatomia, músculos e contornos são inteiramente esculpidos e construídos a partir desses elementos (assemblage art / escultura volumétrica tridimensional, sem pele comum). Retorne apenas a versão melhorada.`,
     });
     return response.text || subject;
   } catch (error) {
@@ -82,7 +82,7 @@ async function translateSubject(subject: string) {
   try {
     const response = await ai.models.generateContent({
       model: "gemini-3-flash-preview",
-      contents: `Traduza o seguinte texto para o inglês, mantendo o estilo descritivo para um prompt de geração de imagem: "${subject}". Retorne APENAS a tradução em inglês.`,
+      contents: `Traduza o seguinte texto para o inglês, mantendo o estilo descritivo para um prompt de geração de imagem: "${subject}". Se o texto indicar que o sujeito é feito, esculpido ou formado por materiais específicos (ex: flores, letras, cristais, etc.), garanta o uso de termos precisos como "sculpted entirely out of [material], anatomical assemblage art". Retorne APENAS a tradução em inglês.`,
     });
     return response.text || subject;
   } catch (error) {
