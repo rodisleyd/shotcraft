@@ -976,7 +976,7 @@ export function CinematicGradingStudio({
                 { id: 'general', label: 'Universal (Padrão)' },
                 { id: 'midjourney', label: 'Midjourney v6' },
                 { id: 'flux', label: 'Flux.1' },
-                { id: 'nano-banana', label: 'Nano Banana / Imagen' },
+                { id: 'nano-banana', label: 'Nano Banana (Gemini)' },
                 { id: 'dalle', label: 'DALL-E 3' }
               ].map(ai => {
                 const isSelected = (currentGrading.targetAI || 'general') === ai.id;

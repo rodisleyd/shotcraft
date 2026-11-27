@@ -19,7 +19,7 @@ export const DEFAULT_CHARACTER_LOCK_STATE: CharacterLockState = {
 
 export const CHARACTER_TARGET_AIS: { id: CharacterTargetAI; label: string; badge: string; desc: string }[] = [
   { id: 'general', label: 'Universal', badge: 'Multi-IA', desc: 'Protocolo de fidelidade estrutural compatível com qualquer gerador' },
-  { id: 'nano-banana', label: 'Nano Banana / Imagen', badge: 'Google Imagen', desc: 'Sintaxe semântica de tokens com ancoragem anatômica visual e de iluminação' },
+  { id: 'nano-banana', label: 'Nano Banana (Gemini)', badge: 'Gemini Image', desc: 'Diretiva narrativa multimodal com ancoragem anatômica e de iluminação na imagem de referência' },
   { id: 'midjourney', label: 'Midjourney v6', badge: '--cref / --cw', desc: 'Parâmetros precisos de Character Reference e peso de fidelidade anatômica' },
   { id: 'flux', label: 'FLUX.1 / SD', badge: 'IP-Adapter', desc: 'Foco em identificador estrutural limpo para ControlNet e IP-Adapter' },
   { id: 'dalle', label: 'ChatGPT / DALL-E 3', badge: 'Context Sheet', desc: 'Diretiva em parágrafo natural para autoridade da imagem anexa na conversa' }
@@ -71,18 +71,12 @@ export function buildCharacterBlueprintPrompt(config: CharacterLockState): strin
 
   const traitsCombined = [physicalTraits, distinctiveFeatures, baseOutfit].filter(Boolean).join(' ');
 
-  // 1. NANO BANANA / GOOGLE IMAGEN
+  // 1. NANO BANANA (GEMINI NATIVE IMAGE)
   if (targetAI === 'nano-banana') {
     if (fidelity === 'strict') {
-      return `[NANO BANANA CHARACTER PERSISTENCE PROTOCOL: HARD BLUEPRINT LOCK]
-Subject identity locked to the accompanying character construction sheet for "${name}".
-Maintain 100% facial geometry identity, cranial bone structure, eye shape and spacing, nose-to-jaw proportions, and exact body silhouette derived from the visual model sheet.
-${traitsCombined ? `${traitsCombined}\n` : ''}Do not alter facial features, facial contours, or render a generic substitute. Render the exact same individual with seamless scene lighting integration and photorealistic anatomical stability.`;
+      return `Using the provided character reference image for "${name}", preserve their exact facial geometry, cranial bone structure, eye shape and spacing, nose-to-jaw proportions, and body silhouette. ${traitsCombined ? `${traitsCombined} ` : ''}Do not alter their facial features or substitute a generic face; render the exact same individual naturally integrated into the scene's lighting and environment.`;
     } else {
-      return `[NANO BANANA CHARACTER PERSISTENCE PROTOCOL: BALANCED BLUEPRINT]
-Subject identity anchored to the accompanying construction sheet for "${name}".
-Preserve recognizable facial structure, proportions, and iconic silhouette.
-${traitsCombined ? `${traitsCombined}\n` : ''}Harmonize the character naturally into the scene with dynamic lighting while maintaining consistent face identity across shots.`;
+      return `Using the provided character reference image for "${name}", maintain their recognizable facial structure, proportions, and signature silhouette. ${traitsCombined ? `${traitsCombined} ` : ''}Integrate the character naturally into the scene's lighting and perspective while keeping their identity consistent.`;
     }
   }
 
@@ -157,8 +151,8 @@ export const CHARACTER_LOCK_GUIDE = {
   title: 'Como usar a Prancha de Construção no seu Gerador',
   steps: [
     {
-      platform: 'Nano Banana / Google Imagen',
-      instruction: 'Faça o upload da imagem da prancha de construção no campo de imagem de referência ou chat e cole o prompt completo gerado pelo ShotCraft.'
+      platform: 'Nano Banana (Gemini Native Image)',
+      instruction: 'Anexe a imagem da prancha de construção como imagem de referência no chat ou API do Gemini (suporta múltiplas referências) e envie junto o prompt narrativo gerado pelo ShotCraft.'
     },
     {
       platform: 'Midjourney v6 / Niji 6',

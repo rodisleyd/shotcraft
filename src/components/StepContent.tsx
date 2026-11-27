@@ -749,7 +749,7 @@ export function StepContent({
                         <span>Instruções Rápidas por Gerador:</span>
                       </div>
                       <ul className="list-disc list-inside text-[11px] text-zinc-300 space-y-1 opacity-90 leading-relaxed">
-                        <li><strong>Nano Banana / Imagen:</strong> Anexe a prancha de construção no campo de imagem de referência e use o prompt do ShotCraft.</li>
+                        <li><strong>Nano Banana (Gemini):</strong> Anexe a prancha de construção como imagem de referência e envie com o prompt narrativo do ShotCraft.</li>
                         <li><strong>Midjourney:</strong> Cole a URL da prancha acima para injetar <code className="text-cyan-300 font-mono">--cref &lt;URL&gt; --cw 100</code> no prompt final.</li>
                         <li><strong>FLUX / Stable Diffusion:</strong> Utilize a prancha no campo de <em>IP-Adapter / ControlNet Reference</em> junto ao prompt positivo.</li>
                         <li><strong>ChatGPT / DALL-E:</strong> Faça upload da prancha no chat e envie com o prompt completo.</li>

@@ -44,9 +44,9 @@ export const TARGET_PLATFORMS: PlatformConfig[] = [
     id: 'nano-banana',
     name: 'Nano Banana',
     shortName: 'Nano Banana',
-    badge: 'Google Imagen',
-    description: 'Otimizado com linguagem natural hiper-descritiva para Google Imagen 3',
-    tips: 'Estruturado em prosa descritiva com forte ancoragem física de iluminação, texturas e composição.'
+    badge: 'Gemini Image',
+    description: 'Prosa narrativa descritiva otimizada para o guia oficial do Nano Banana (Gemini Native Image)',
+    tips: 'Segue o guia oficial do Nano Banana: descreve a cena em parágrafos narrativos contínuos em vez de listas de palavras-chave, integrando câmera, luz, texturas e composição.'
   },
   {
     id: 'midjourney',
@@ -131,6 +131,29 @@ function extractCleanAspectRatio(selections: SelectionState, customAspect: strin
     if (match) return match[1];
   }
   return selections.aspect || '16:9';
+}
+
+/**
+ * Converte a proporção numérica em descrição natural de orientação para o Nano Banana.
+ */
+function describeNanoBananaOrientation(aspectRatio: string): string {
+  const orientationMap: Record<string, string> = {
+    '1:1': 'square 1:1 composition',
+    '16:9': 'widescreen 16:9 cinematic orientation',
+    '9:16': 'vertical 9:16 portrait orientation',
+    '21:9': 'ultra-wide 21:9 anamorphic orientation',
+    '4:3': 'classic 4:3 landscape orientation',
+    '3:4': 'vertical 3:4 portrait orientation',
+    '4:5': 'vertical 4:5 portrait orientation',
+    '5:4': 'balanced 5:4 landscape orientation',
+    '3:2': 'classic 3:2 photography orientation',
+    '2:3': 'vertical 2:3 portrait orientation',
+    '1:4': 'tall vertical 1:4 banner orientation',
+    '4:1': 'panoramic 4:1 horizontal banner orientation',
+    '1:8': 'extra-tall vertical 1:8 strip orientation',
+    '8:1': 'extra-wide 8:1 panoramic strip orientation'
+  };
+  return orientationMap[aspectRatio] || `${aspectRatio} aspect ratio framing`;
 }
 
 /**
@@ -281,77 +304,107 @@ export function buildPlatformPrompt(params: PromptBuildParams): FormattedPromptO
   }
 
   // -------------------------------------------------------------
-  // PLATAFORMA 2: NANO BANANA (Google Imagen 3)
+  // PLATAFORMA 2: NANO BANANA (Gemini Native Image - Guia Oficial)
+  // Princípio central: descrever a cena em prosa narrativa contínua,
+  // sem listas de palavras-chave ou cabeçalhos artificiais.
   // -------------------------------------------------------------
   if (platform === 'nano-banana') {
-    const narrativeBlocks: string[] = [];
+    const paragraphs: string[] = [];
 
-    // Linha de abertura cênica
-    if (subjectClean) {
-      narrativeBlocks.push(`A cinematic, high-fidelity photograph capturing ${subjectClean}.`);
+    // 1. Abertura narrativa adaptada ao modo (Foto, Cinema, Ilustração ou Storyboard)
+    let openingSentence = '';
+    if (mode === 'storyboard') {
+      openingSentence = subjectClean
+        ? `A sequential storyboard panel illustration depicting ${subjectClean}, drawn with expressive black-and-white pencil lines, clear compositional blocking, and visual storytelling clarity.`
+        : `A sequential storyboard panel illustration drawn with expressive black-and-white pencil lines and clear compositional blocking.`;
+    } else if (mode === 'illustration') {
+      openingSentence = subjectClean
+        ? `An artistic, hand-crafted illustration of ${subjectClean}, rendered with a cohesive and expressive visual aesthetic.`
+        : `An artistic, hand-crafted illustration with a cohesive and expressive visual aesthetic.`;
+    } else if (mode === 'cinematic') {
+      openingSentence = subjectClean
+        ? `A cinematic film still capturing ${subjectClean}, crafted with intentional cinematography and grounded realism.`
+        : `A cinematic film still crafted with intentional cinematography and grounded realism.`;
     } else {
-      narrativeBlocks.push(`A cinematic, high-fidelity photograph.`);
+      openingSentence = subjectClean
+        ? `A realistic, high-detail photograph capturing ${subjectClean}.`
+        : `A realistic, high-detail photograph.`;
     }
 
-    // Câmera, Enquadramento e Óptica
-    const cameraClauses = [
-      framing ? `composed in a ${framing}` : '',
-      angle ? `from a ${angle}` : '',
-      perspective ? `utilizing ${perspective}` : '',
-      lens ? `captured with ${lens}` : ''
-    ].filter(Boolean);
+    // 2. Câmera, enquadramento, ângulo, perspectiva e óptica em linguagem natural
+    const cameraFragments: string[] = [];
+    if (framing) cameraFragments.push(`framed as a ${framing}`);
+    if (angle) cameraFragments.push(`shot from a ${angle}`);
+    if (perspective) cameraFragments.push(`using ${perspective}`);
+    if (lens) cameraFragments.push(`captured with ${lens} to achieve authentic optical depth and natural focus`);
 
-    if (cameraClauses.length > 0) {
-      narrativeBlocks.push(`Camera & Framing: ${cameraClauses.join(', ')}.`);
+    const sceneParagraphParts = [openingSentence];
+    if (cameraFragments.length > 0) {
+      sceneParagraphParts.push(`The composition is ${cameraFragments.join(', ')}.`);
     }
 
-    // Ambiente e Iluminação
-    const envLighting = [
-      env ? `The environment is set in ${env}` : '',
-      lighting ? `illuminated with ${lighting}` : ''
-    ].filter(Boolean);
-
-    if (envLighting.length > 0) {
-      narrativeBlocks.push(`Environment & Light: ${envLighting.join(', ')}.`);
+    // 3. Ambiente e iluminação integrados à física da cena
+    if (env && lighting) {
+      sceneParagraphParts.push(
+        `The scene is set in ${env}, illuminated by ${lighting} that naturally sculpts the surfaces, shadows, and textures.`
+      );
+    } else if (env) {
+      sceneParagraphParts.push(`The scene takes place in ${env}.`);
+    } else if (lighting) {
+      sceneParagraphParts.push(
+        `The scene is illuminated by ${lighting}, creating natural shadow roll-off and rich tonal depth.`
+      );
     }
 
-    // Cores e Color Grading
-    const colorClauses = [
-      colorText ? `Color palette guided by ${colorText}` : '',
-      lut ? `cinematic LUT tone: ${lut}` : '',
-      cinematicGradingText || ''
-    ].filter(Boolean);
+    paragraphs.push(sceneParagraphParts.join(' '));
 
-    if (colorClauses.length > 0) {
-      narrativeBlocks.push(`Palette & Grading: ${colorClauses.join(', ')}.`);
+    // 4. Estilo, textura, detalhes e color grading em prosa fluida
+    const styleAndColorSentences: string[] = [];
+
+    const artisticElements = [...styles, ...details].filter(Boolean);
+    if (artisticElements.length > 0 && paper) {
+      styleAndColorSentences.push(
+        `The visual treatment incorporates ${artisticElements.join(', ')}, rendered with the tactile surface texture of ${paper}.`
+      );
+    } else if (artisticElements.length > 0) {
+      styleAndColorSentences.push(`The visual treatment incorporates ${artisticElements.join(', ')}.`);
+    } else if (paper) {
+      styleAndColorSentences.push(`The image carries the tactile surface texture of ${paper}.`);
     }
 
-    // Estilos, Textura e Detalhes
-    const aestheticClauses = [
-      ...styles,
-      paper,
-      modeClause,
-      ...details,
-      ...gradingTechs
-    ].filter(Boolean);
-
-    if (aestheticClauses.length > 0) {
-      narrativeBlocks.push(`Aesthetics & Atmosphere: ${aestheticClauses.join(', ')}.`);
+    if (
+      selections.colorPalette &&
+      selections.colorPalette.length > 0 &&
+      selections.useColorRule603010 &&
+      selections.colorRule603010?.dominant &&
+      selections.colorRule603010?.secondary &&
+      selections.colorRule603010?.accent
+    ) {
+      const { dominant, secondary, accent } = selections.colorRule603010;
+      styleAndColorSentences.push(
+        `The color harmony follows a 60-30-10 hierarchy where ${dominant} establishes the dominant atmosphere, ${secondary} supports secondary elements and subjects, and ${accent} is reserved for key focal points.`
+      );
+    } else if (colorText) {
+      styleAndColorSentences.push(`The scene is unified by a ${colorText}.`);
     }
 
-    // Renderização e Proporção
-    narrativeBlocks.push(
-      `Technical Quality: Masterfully rendered in ${aspectRatio} aspect ratio. Realistic light physics, nuanced shadow roll-off, authentic surface materials, physical depth of field, and high visual dynamic range.`
-    );
+    const gradingElements = [lut ? `${lut} color tone` : '', cinematicGradingText, ...gradingTechs].filter(Boolean);
+    if (gradingElements.length > 0) {
+      styleAndColorSentences.push(`Color and finishing are guided by ${gradingElements.join(', ')}.`);
+    }
 
-    let fullPrompt = narrativeBlocks.join(' ');
+    styleAndColorSentences.push(`Composed in a ${describeNanoBananaOrientation(aspectRatio)}.`);
 
     if (negativeTerms.length > 0) {
-      fullPrompt += `\n\n[Negative Guidance]: Avoid ${negativeTerms.join(', ')}.`;
+      styleAndColorSentences.push(`Ensure the final image remains free of ${negativeTerms.join(', ')}.`);
     }
 
+    paragraphs.push(styleAndColorSentences.join(' '));
+
+    let fullPrompt = paragraphs.join('\n\n');
+
     if (characterLock.enabled && blueprintProtocol) {
-      fullPrompt = `${blueprintProtocol}\n\n[SCENE EXECUTION]:\n${fullPrompt}`;
+      fullPrompt = `${blueprintProtocol}\n\n${fullPrompt}`;
     }
 
     return {

@@ -172,8 +172,8 @@ function formatForTargetAI(
   }
 
   if (cleanTarget.includes('nano') || cleanTarget.includes('imagen') || cleanTarget.includes('gemini')) {
-    // Para Nano Banana / Google Imagen: instruções de iluminação e renderização visual
-    return `shot with cinematic lighting and ${basePrompt}, colorist supervised grade`;
+    // Para Nano Banana (Gemini Native Image): descrição narrativa fluida de iluminação e cor
+    return `cinematic lighting and ${basePrompt} with nuanced colorist-supervised tonal balance`;
   }
 
   if (cleanTarget.includes('dall-e') || cleanTarget.includes('dalle')) {
